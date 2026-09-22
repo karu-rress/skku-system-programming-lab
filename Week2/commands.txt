@@ -1,0 +1,56 @@
+1. man [options] [command]
+  displays a manual of a program or a function
+
+2. echo
+  display a line to the standard output
+
+3. date [option]
+  prints or sets the date and time
+
+4. ps [options]
+  lists process status
+  ps -ef: background processes included
+
+-------
+
+File system
+
+- cwd: current working directory
+- path: hierarchical naming for a specific file or directory
+    - absolute path: from the root directory(/)
+    - relative path: from the cwd (., .., ~)
+
+5. pwd [options]
+  prints the absolute path to the cwd
+
+6. cd [dir]
+  changes the cwd
+
+7. ls [option] [dir]
+  lists directory contents
+
+8. mkdir / rmdir [option]
+  makes or removes an empty dir
+
+9. mv [option] src(s) dst/dir
+  moves or renmaes file
+  
+10. cp [option] src(s) dst/dir
+  copies source(s) to dest
+
+11. rm [option] [file]
+  removes files
+
+12. cat [option] [file]
+  prints the content
+
+13. head / tail [option] [file]
+  displays the first/last part of a file
+
+14. grep [option] patterns [file]
+  searches for files with the specified pattern
+
+15. tar [options] [file]
+  -f : takes the file name of the archive
+
+  

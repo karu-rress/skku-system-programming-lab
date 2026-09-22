@@ -1,0 +1,7 @@
+# Compressed
+*.zst
+
+# Executables
+bug
+bug2
+stdin
