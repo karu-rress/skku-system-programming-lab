@@ -1,3 +1,15 @@
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * str.h
+ *
+ * This file contains the basic string functions
+ * for the PA1 project.
+ *
+ */
+
 #ifndef _PA1_STR_H_
 #define _PA1_STR_H_
 
