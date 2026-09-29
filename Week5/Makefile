@@ -3,17 +3,16 @@
 # variables list
 TARGET=w5
 CC=gcc
-CFLAGS=-ledit
 OBJECTS=w5.o
 
 # commands
 .PHONY: clean
 
 $(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) -o $@ $^ -ledit
 
 w5.o: w5.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) -c $< -o $@
 
 clean:
 	rm -f $(OBJECTS) $(TARGET)

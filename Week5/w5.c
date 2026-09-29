@@ -5,9 +5,7 @@
 #include <string.h> // strtok_r, sprintf
 #include <sys/wait.h> // waitpid
 #include <unistd.h> // execv
-#if __has_include(<editline/history.h>)
-#include <editline/history.h> // add_history, but this file is legacy
-#endif
+// #include <editline/history.h> // this is alias of editline/readline.h
 
 #define MAX_ARGS 100
 
