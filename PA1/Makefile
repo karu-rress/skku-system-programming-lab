@@ -1,25 +1,26 @@
 # Makefile for PA1
 
-# variables
-TARGET=pa1
-CC=gcc
-CFLAGS=-O1
-OBJECTS=main.o str.o io.o
+# Compilation flags
+CC = gcc
+CFLAGS = -Wall -Wextra -O2
 
-# commands
-.PHONY: clean
+# Executable file
+TARGET = pa1
 
-$(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^
+# Source files and object files
+SRCS = $(wildcard *.c)
+OBJS := $(SRCS:.c=.o)
 
-main.o: main.c
-	$(CC) $(CFLAGS) -c $< -o $@
+# Commands
+.PHONY: all clean
 
-str.o: str.c
-	$(CC) $(CFLAGS) -c $< -o $@
+all: $(TARGET)
 
-io.o: io.c
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) $^ -o $@
+
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJECTS) $(TARGET)
+	rm -f $(OBJS) $(TARGET)

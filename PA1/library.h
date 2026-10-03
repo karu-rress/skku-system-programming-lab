@@ -23,4 +23,9 @@
 #include <sys/types.h>
 #include <unistd.h>
 
+// As we cannot use <stdbool.h>, we define our own boolean type.
+#define bool _Bool
+#define true 1
+#define false 0
+
 #endif
