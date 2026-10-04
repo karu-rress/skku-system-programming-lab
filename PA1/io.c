@@ -1,8 +1,18 @@
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * io.c
+ *
+ * This file contains the basic I/O functions
+ * for the PA1 project.
+ *
+ */
+
 #include "io.h"
 
-// In case write() does not write all bytes,
-// we need to ensure that all bytes are written.
-// This function cannot be called from outside.
+//---------------- STDOUT/STDERR ----------------
 
 /// @brief In case `write()` doesn't write all bytes, ensure that all bytes are written.
 /// @param fd The file descriptor to write to.
@@ -29,6 +39,12 @@ void print(const char *msg) {
         write_all(STDOUT_FILENO, msg, slen(msg));
 }
 
+void println(const char *msg) {
+    buf_putstr(msg);
+    buf_putchar('\n');
+    buf_flush();
+}
+
 static char out_buf[STDOUT_BUFFER_SIZE];
 static ssize_t out_buf_pos = 0;
 
@@ -40,8 +56,6 @@ void buf_putchar(char c) {
     out_buf[out_buf_pos++] = c;
 }
 
-// TODO: NULL-terminated or char array...
-// maybe another size_t len param is needed?
 void buf_putstr(const char *str) {
     while (*str) {
         buf_putchar(*str++);
@@ -75,13 +89,7 @@ void buf_flush(void) {
     }
 }
 
-void println(const char *msg) {
-    buf_putstr(msg);
-    buf_putchar('\n');
-    buf_flush();
-}
-
-//-------------
+//---------------- STDIN ----------------
 
 static char in_buf[STDIN_BUFFER_SIZE];
 static ssize_t in_buf_len = 0;
@@ -124,6 +132,9 @@ ssize_t scanln(char *out_buf, size_t max_len) {
 
 ////////////// FILE I/O //////////////
 
+/// @brief Get a character from a file.
+/// @param fr The FileReader to read from.
+/// @return The character read, or -1 on error.
 static int fget_char(FileReader *fr) {
     if (fr->pos >= fr->len) {
         fr->len = read(fr->fd, fr->buf, FILE_BUF_SIZE);

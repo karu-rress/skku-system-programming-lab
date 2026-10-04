@@ -31,12 +31,22 @@ void print(const char *msg);
 /// @param msg The message to print.
 void println(const char *msg);
 
-// Low-level buffered output function
-void buf_putchar(char c);
-void buf_putstr(const char *str);
-void buf_putsz(size_t num);
-void buf_flush(void);
+// << Low-level buffered output functions >>
 
+/// @brief Print a character to the output buffer.
+/// @param c The character to print.
+void buf_putchar(char c);
+
+/// @brief Print a string to the output buffer.
+/// @param str The string to print.
+void buf_putstr(const char *str);
+
+/// @brief Print a size_t number to the output buffer.
+/// @param num The number to print.
+void buf_putsz(size_t num);
+
+/// @brief Flush the output buffer.
+void buf_flush(void);
 
 /// @brief Scan a line from stdin into the provided buffer.
 /// @param buf The buffer to store the input.
@@ -49,16 +59,23 @@ ssize_t scanln(char *buf, size_t max_len);
 
 /// @brief A structure to hold file reading state.
 typedef struct {
+    /// @brief The file descriptor to read from.
     int fd;
+
+    /// @brief The buffer to hold read data.
     char buf[FILE_BUF_SIZE];
+
+    /// @brief The length of valid data in the buffer.
     ssize_t len;
+
+    /// @brief The current position in the buffer.
     ssize_t pos;
 } FileReader;
 
 /// @brief Initialize a FileReader.
 /// @param fr A FileReader structure to initialize.
 /// @param fd The file descriptor to read from.
-inline static void finit(FileReader *fr, int fd) {
+inline static __attribute__((always_inline, access(write_only, 1))) void finit(FileReader *fr, int fd) {
     fr->fd = fd;
     fr->len = 0;
     fr->pos = 0;

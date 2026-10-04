@@ -5,7 +5,7 @@
  *
  * library.h
  *
- * This file contains the allowed header files
+ * This file contains the allowed header files & bool definition
  * for the PA1 project.
  * Other standard library headers must not be included.
  *

@@ -15,12 +15,13 @@
 #define MAX_INPUT_SIZE STDIN_BUFFER_SIZE
 #define LOG(x) println((x))
 
+// search mode
 enum Mode {
     SINGLE_WORD,
     MULTIPLE_WORDS,
     PHRASE,
     WILDCARD,
-    EXIT,
+    EXIT = -1,
 };
 
 /// @brief Get the mode of the input string.
@@ -28,11 +29,19 @@ enum Mode {
 /// @return The mode of the input string.
 enum Mode get_mode(const char *input);
 
+// Search for a single word
 void search_single_word(const char *filename, const char *query);
+
+// Search for multiple words
 void search_multiple_words(const char *filename, const char *query);
+
+// Search for a "phrase"
 void search_phrase(const char *filename, const char *query);
+
+// Search for a wild*card
 void search_wildcard(const char *filename, const char *query);
 
+// File buffer to hold a line
 static char line_buf[FILE_BUF_SIZE + 1];
 
 int main(int argc, char *argv[]) {
@@ -44,7 +53,7 @@ int main(int argc, char *argv[]) {
     // As the size of input file is unlimited,
     // we need to read the input file line by line.
     char buffer[MAX_INPUT_SIZE + 1] = "";
-    while (1) {
+    while (true) {
         ssize_t len = scanln(buffer, MAX_INPUT_SIZE);
         // if EOF or error, break
         if (len < 0)
@@ -71,7 +80,6 @@ int main(int argc, char *argv[]) {
             break;
         }
     }
-
     return 0;
 }
 

@@ -69,16 +69,41 @@ static inline bool is_space(char c) {
     return (c == ' ' || c == '\t' || c == '\r' || c == '\v' || c == '\f');
 }
 
+//////////////// PA1-specific string functions //////////////
+
+#define MAX_WORDS 10
+
 /// @brief Count the number of words in a string.
 /// @param str The input string.
 /// @return The number of words in the string.
 int count_words(const char *str);
 
-#define MAX_WORDS 10
-
+/// @brief Extract a single word from a string.
+/// @param str The input string.
+/// @param word_len A pointer to store the length of the extracted word.
+/// @return A pointer to the start of the extracted word.
 const char *extract_word(const char *str, size_t *word_len);
+
+/// @brief Extract words from a string into an array, ignoring duplicates.
+/// @param str The input string.
+/// @param words An array to store the extracted words.
+/// @param word_lens An array to store the lengths of the extracted words.
+/// @return The number of words extracted.
 int extract_words(const char *str, const char *words[static MAX_WORDS], size_t word_lens[static MAX_WORDS]);
+
+/// @brief Extract a phrase from a string.
+/// @param str The input string.
+/// @param phrase_len A pointer to store the length of the extracted phrase.
+/// @return A pointer to the start of the extracted phrase.
 const char *extract_phrase(const char *str, size_t *phrase_len);
-bool extract_wildcards(const char *str, const char **word1, size_t *len1, const char **word2, size_t *len2);
+
+/// @brief Extract two words separated by a wildcard '*' from a string.
+/// @param str The input string.
+/// @param word1 A pointer to store a pointer to the first extracted word.
+/// @param len1 A pointer to store the length of the first extracted word.
+/// @param word2 A pointer to store a pointer to the second extracted word.
+/// @param len2 A pointer to store the length of the second extracted word.
+/// @return true if both words are successfully extracted, false otherwise.
+bool extract_wildcards(const char *str, const char **word1, size_t *len1, const char **word2, size_t *len2);    
 
 #endif

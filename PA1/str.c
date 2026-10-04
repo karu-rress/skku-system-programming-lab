@@ -1,3 +1,15 @@
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * str.c
+ *
+ * This file contains the basic string functions
+ * for the PA1 project.
+ *
+ */
+
 #include "str.h"
 
 size_t slen(const char *str) {
@@ -36,7 +48,6 @@ int sncasecmp(const char *str1, const char *str2, size_t n) {
         if (c1 != c2 || c1 == '\0' || c2 == '\0') {
             return (unsigned char)c1 - (unsigned char)c2;
         }
-
         str1++;
         str2++;
     }
