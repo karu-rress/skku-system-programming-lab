@@ -1,1 +1,0 @@
-Symbolic link는 다루지 않음. lstat은 "아 이런 게 있구나" 하고 넘기기.

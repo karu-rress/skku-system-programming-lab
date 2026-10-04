@@ -1,7 +1,20 @@
-# Compressed
-*.zst
+# Exclude all files
+*
 
-# Executables
-bug
-bug2
-stdin
+# Exclude all directories
+!*/
+
+######## Included files
+
+# Build files
+!*.c
+!*.h
+!Makefile
+
+# Shell scripts
+!*.sh
+
+# Text files
+!README.md
+!.gitignore
+!summary.txt

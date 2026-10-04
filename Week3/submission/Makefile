@@ -1,10 +1,10 @@
 # Makefile for week3 assignment
 
 # variables list
-TARGET=w3
-CC=gcc
-CFLAGS=-O0
-OBJECTS=plus.o minus.o main.o
+TARGET = w3
+CC = gcc
+CFLAGS = -O0
+OBJECTS = plus.o minus.o main.o
 
 # commands
 .PHONY: clean

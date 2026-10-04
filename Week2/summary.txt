@@ -52,5 +52,3 @@ File system
 
 15. tar [options] [file]
   -f : takes the file name of the archive
-
-  

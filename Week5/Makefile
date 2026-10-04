@@ -1,9 +1,9 @@
 # Makefile for week5 assignment
 
 # variables list
-TARGET=w5
-CC=gcc
-OBJECTS=w5.o
+TARGET = w5
+CC = gcc
+OBJECTS = w5.o
 
 # commands
 .PHONY: clean
