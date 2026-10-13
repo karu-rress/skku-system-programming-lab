@@ -11,7 +11,7 @@ OBJECTS = w6.o
 $(TARGET): $(OBJECTS)
 	$(CC) -o $@ $^ -ledit
 
-w5.o: w5.c
+w6.o: w6.c
 	$(CC) -c $< -o $@
 
 clean:
