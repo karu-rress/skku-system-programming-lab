@@ -2,7 +2,7 @@
 
 # Compilation flags
 CC = gcc
-CFLAGS = -Wall -Wextra -std=gnu23
+CFLAGS = -Wall -Wextra -std=gnu2x
 
 # Executable file
 TARGET = w7
