@@ -1,23 +1,25 @@
-// Do not use exec*!
-#include <ctype.h>
-#include <stdio.h> // rename()
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * pa2_mv.c
+ *
+ * Basic implementation of the `mv` command
+ * for the PA2 project.
+ *
+ */
 
-// Retrieved from https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=string/basename.c
-char* pa2_basename(const char* path) {
-  char* path_p = strrchr(path, '/');
-  return path_p ? path_p + 1 : (char*) path;
-}
+#include "base.h"
+#define BINARY_NAME "pa2_mv"
 
-/** 
+/**
 # Synopsis
 `pa2_mv SOURCE DEST`
 `pa2_mv SOURCE… DIRECTORY`
 
 # Description
-- Rename SOURCE to DEST. 
+- Rename SOURCE to DEST.
 - If DEST exists and it is a file, overwrite DEST completely.
 - If it is an existing DIRECTORY, move multiple SOURCE(s) to DIRECTORY.
 - SOURCE can be a directory as well.
@@ -26,12 +28,12 @@ char* pa2_basename(const char* path) {
 
 # Errors
 
-- When no arguments are passed, print “pa2_mv: missing file operand” 
+- When no arguments are passed, print “pa2_mv: missing file operand”
   - Input: `pa2_mv`
   - Output: `pa2_mv: missing file operand`
-- When only one argument is passed, print “pa2_mv: missing destination file operand after ‘SOURCE’” 
+- When only one argument is passed, print “pa2_mv: missing destination file operand after ‘SOURCE’”
   - Input: `pa2_mv foo`
-  - Output: `pa2_mv: missing file operand after ‘foo’`
+  - Output: `pa2_mv: missing destination file operand after ‘foo’`
 - When a file does not exist, print “pa2_mv: cannot stat ‘SOURCE’: No such file or directory”
   - Input: `rm -f foo; pa2_mv foo`
   - Output: `pa2_mv: cannot stat ‘foo’: No such file or directory`
@@ -52,6 +54,6 @@ char* pa2_basename(const char* path) {
   - Output: `pa2_mv: cannot move ‘bar’ to a subdirectory of itself, ‘bar/foo/bar’`
 **/
 
-int main(int argc, char* argv[]) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char *argv[]) {
     return EXIT_SUCCESS;
 }

@@ -1,24 +1,30 @@
-// Example only (same code as the getopt example in PA2 Part 1 slides).
-// pa2_echo is NOT graded. You do not need to modify this file.
-#include <ctype.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <stdbool.h>
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * pa2_echo.c
+ *
+ * Basic implementation of the `echo` command
+ * for the PA2 project.
+ * NOTE: This is a sample implementation.
+ * This file is not graded and should not be modified.
+ *
+ */
 
-enum { BUFFER_SIZE = 8192 };
+#include "base.h"
+#define BINARY_NAME "pa2_echo"
 
 char to_escape_char(char c) {
     switch (c) {
-        case 'n':
-            return '\n';
-        case 't':
-            return '\t';
-        case '\\':
-            return '\\';
-        default:
-            return c;
+    case 'n':
+        return '\n';
+    case 't':
+        return '\t';
+    case '\\':
+        return '\\';
+    default:
+        return c;
     }
 }
 
@@ -29,37 +35,37 @@ void write_when_needed(char *buffer, size_t *buffer_i) {
     }
 }
 
-int handle_options(int argc, char* argv[], bool* output_trailing_newline, bool* enable_backslash_escaping) {
+int handle_options(int argc, char *argv[], bool *output_trailing_newline, bool *enable_backslash_escaping) {
     opterr = 0; // prevent printing opt errors.
-    
+
     int opt;
     while ((opt = getopt(argc, argv, "+neEh")) != -1) {
         switch (opt) {
-            case 'n':
-                *output_trailing_newline = false;
-                break;
-            case 'e':
-                *enable_backslash_escaping = true;
-                break;
-            case 'E': 
-                *enable_backslash_escaping = false;
-                break;
-            case 'h':
-                printf("Usage: %s [OPTION]... [STRING]...\n", argv[0]);
-                printf("Echo the STRING(s) to standard output.\n");
-                printf(" -n   do not output the trailing newline\n");
-                printf(" -e   enable interpretation of backslash escapes\n");
-                printf(" -E   disable interpretation of backslash escapes (default)\n");
-                printf(" -h   display this help and exit\n");
-                exit(0);
-            case '?':
-                return optind - 1; // treat unknown option as a non-option argument
+        case 'n':
+            *output_trailing_newline = false;
+            break;
+        case 'e':
+            *enable_backslash_escaping = true;
+            break;
+        case 'E':
+            *enable_backslash_escaping = false;
+            break;
+        case 'h':
+            printf("Usage: %s [OPTION]... [STRING]...\n", argv[0]);
+            printf("Echo the STRING(s) to standard output.\n");
+            printf(" -n   do not output the trailing newline\n");
+            printf(" -e   enable interpretation of backslash escapes\n");
+            printf(" -E   disable interpretation of backslash escapes (default)\n");
+            printf(" -h   display this help and exit\n");
+            exit(EXIT_SUCCESS);
+        case '?':
+            return optind - 1; // treat unknown option as a non-option argument
         }
     }
     return optind; // optind is the index of the first non-option argument
 }
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
     bool output_trailing_newline = true;
     bool enable_backslash_escaping = false;
     int i = handle_options(argc, argv, &output_trailing_newline, &enable_backslash_escaping);
@@ -79,8 +85,11 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    if (buffer_i > 0)            write(STDOUT_FILENO, buffer, buffer_i);
-    if (output_trailing_newline) write(STDOUT_FILENO, "\n", 1);
+    if (buffer_i > 0)
+        write(STDOUT_FILENO, buffer, buffer_i);
+
+    if (output_trailing_newline)
+        write(STDOUT_FILENO, "\n", 1);
 
     return 0;
 }

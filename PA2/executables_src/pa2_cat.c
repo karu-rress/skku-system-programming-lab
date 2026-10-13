@@ -1,33 +1,78 @@
-// Do not use exec*!
-#include <ctype.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * pa2_cat.c
+ *
+ * Basic implementation of the `cat` command
+ * for the PA2 project.
+ *
+ */
 
+#include "base.h"
+#define BINARY_NAME "pa2_cat"
 
-/** 
-# Synopsis
-`pa2_cat [FILE]…`
+/// @brief Open a file and calls `read_fd` to read its contents.
+/// @param filename Name of the file to open and read.
+/// @return true if successful, false otherwise.
+[[gnu::nonnull(1)]] bool process_file(const char *filename);
 
-# Description
-- Concatenate FILE(s) to standard output.
-- Note for concatenation: Do not add a newline or space when concatenating. Just print the contents of the files as is.
-- You do not need to consider the maximum size of the files. 
-- If no FILE is provided, or FILE is -, read standard input.
+/// @brief Read the contents of a file descriptor and prints to stdout.
+/// @param fd File descriptor to read from.
+/// @param filename Name of the file being read.
+/// @return true if successful, false otherwise.
+[[gnu::nonnull(2)]] bool read_fd(int fd, const char *filename);
 
-# Errors
+int main(int argc, char *argv[]) {
+    if (argc == 1) { // No files provided, read from stdin
+        return by_ret(read_fd(STDIN_FILENO, STR_STDIN));
+    }
 
-- When a file does not exist, print "pa2_cat: FILE: No such file or directory". 
-  - Input: `rm –f foo; pa2_cat foo`
-  - Output: `pa2_cat: cannot open ‘foo' for reading: No such file or directory`
-- When the file is a directory, print "pa2_cat: FILE: Is a directory".
-  - Input: `mkdir foo; pa2_cat foo; rmdir foo`
-  - Output: `pa2_cat: foo: Is a directory`
-- When you don’t have permissions to open a file, print "pa2_cat: FILE: Permission denied".
-  - Input: `touch foo; chmod u-r foo; pa2_cat foo`
-  - Output: `pa2_cat: foo: Permission denied`
-**/
-int main(int argc, char* argv[]) {
-    return EXIT_SUCCESS;
+    bool result = true;
+    for (int i = 1; i < argc; ++i) {
+        if (!process_file(argv[i]))
+            result = false;
+    }
+
+    return by_ret(result);
+}
+
+[[gnu::nonnull(1)]] bool process_file(const char *filename) {
+    // Check for stdin
+    if (strcmp(filename, "-") == 0) {
+        return read_fd(STDIN_FILENO, STR_STDIN);
+    }
+
+    int fd = open(filename, O_RDONLY);
+    if (fd < 0) {
+        // Error case 1: File does not exist
+        // Error case 3: Permission denied
+        fprintf(stderr, "%s: %s: %s\n", BINARY_NAME, filename, strerror(errno));
+        return false;
+    }
+
+    bool success = read_fd(fd, filename);
+    close(fd);
+    return success;
+}
+
+[[gnu::nonnull(2)]] bool read_fd(int fd, const char *filename) {
+    static char buf[BUFFER_SIZE];
+    ssize_t b_read;
+
+    while ((b_read = read(fd, buf, sizeof buf)) > 0) {
+        if (!write_all(STDOUT_FILENO, buf, (size_t)b_read)) {
+            fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+            return false;
+        }
+    }
+
+    if (b_read < 0) {
+        // Error case 2: File is a directory
+        fprintf(stderr, "%s: %s: %s\n", BINARY_NAME, filename, strerror(errno));
+        return false;
+    }
+
+    return true;
 }

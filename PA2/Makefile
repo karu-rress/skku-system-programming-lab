@@ -1,8 +1,11 @@
+# Makefile for PA2
+
+# Compilation flags (Using GNU standard for PA2)
 CC = gcc
-# C standard does not matter, just has to be gnu...
-CFLAGS = -Wall -Wextra -Werror -ggdb -std=gnu23
+CFLAGS = -Wall -Wextra -Werror -ggdb -std=gnu2x -O0
 LDFLAGS = -ledit
 
+# Directories
 BIN_DIR = bin
 BUILD_DIR = build
 
@@ -15,8 +18,13 @@ SHELL_OBJS = $(patsubst shell_src/%.c,$(BUILD_DIR)/%.o,$(SHELL_SRCS))
 
 SHELL_TARGET = $(BIN_DIR)/pa2
 
-
+# Commands
+.PHONY: all executables shell clean create_dirs
 all: create_dirs $(SHELL_TARGET) $(EXEC_TARGETS)
+
+executables: create_dirs $(EXEC_TARGETS)
+
+shell: create_dirs $(SHELL_TARGET)
 
 $(SHELL_TARGET): $(SHELL_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
@@ -29,8 +37,6 @@ $(EXEC_TARGETS): $(BIN_DIR)/%: $(BUILD_DIR)/%.o
 
 $(BUILD_DIR)/%.o: executables_src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
-
-.PHONY: clean create_dirs
 
 create_dirs:
 	@mkdir -p $(BUILD_DIR)

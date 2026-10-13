@@ -1,34 +1,33 @@
-// Do not use exec*!
-#include <ctype.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h> // unlink()
+/**
+ *
+ * 2026-Fall Semester
+ * SWE2024 System Programming Lab
+ *
+ * pa2_rm.c
+ *
+ * Basic implementation of the `rm` command
+ * for the PA2 project.
+ *
+ */
 
-/** 
-# Synopsis
-`pa2_rm FILE…`
+#include "base.h"
+#define BINARY_NAME "pa2_rm"
 
-# Description
-- Remove FILE(s)
-- If an errors occur for one file, the other files should still be removed.
-- No need to consider users not having sufficient permission to delete the file(s).
+int main(int argc, char *argv[]) {
+    if (argc < 2) { // Error case 1: No files provided
+        fprintf(stderr, "%s: missing operand\n", BINARY_NAME);
+        return EXIT_FAILURE;
+    }
 
----
+    bool result = true;
+    for (int i = 1; i < argc; ++i) {
+        if (unlink(argv[i]) < 0) { // failed to remove file
+            // Error case 2: File does not exist
+            // Error case 3: File is a directory
+            fprintf(stderr, "%s: cannot remove '%s': %s\n", BINARY_NAME, argv[i], strerror(errno));
+            result = false;
+        }
+    }
 
-# Errors
-
-- When no arguments are passed, print “pa2_rm: missing operand”
-  - Input: `pa2_rm`
-  - Output: `pa2_rm: missing operand`
-- When a file does not exist, print  “pa2_rm: cannot remove ‘FILE': No such file or directory”
-  - Input: `pa2_rm foo`
-  - Output: `pa2_rm: cannot remove ‘foo': No such file or directory`
-- When a file is a directory, print  “pa2_rm: cannot remove ‘FILE’: Is a directory”
-  - Input: `mkdir foo; pa2_rm foo; rmdir foo`
-  - Output: `pa2_rm: cannot remove ‘foo’: Is a directory`
-**/
-
-int main(int argc, char* argv[]) {
-    return EXIT_SUCCESS;
+    return by_ret(result);
 }
