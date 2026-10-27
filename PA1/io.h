@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * io.h
