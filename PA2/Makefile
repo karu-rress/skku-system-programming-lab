@@ -35,7 +35,7 @@ $(SHELL_OBJS): $(BUILD_DIR)/%.o: shell_src/%.c
 $(EXEC_TARGETS): $(BIN_DIR)/%: $(BUILD_DIR)/%.o
 	$(CC) $(CFLAGS) -o $@ $< $(LDFLAGS)
 
-$(BUILD_DIR)/%.o: executables_src/%.c
+$(BUILD_DIR)/%.o: executables_src/%.c executables_src/base.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 create_dirs:
