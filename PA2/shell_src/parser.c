@@ -14,48 +14,46 @@
 #include <ctype.h>
 #include <limits.h>
 #include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
 #include "helper.h"
 
 #define LOG_10_2 302.0 / 1000
 
-Command *default_command() {
-    Command *command = malloc(sizeof *command);
+[[nodiscard]] Command *default_command() {
+    Command *command = (Command *)malloc(sizeof *command);
     *command = (Command){
-        .args = {NULL},
-        .stdin = NULL,
-        .stdout = NULL,
+        .args = {nullptr},
+        .stdin = nullptr,
+        .stdout = nullptr,
         .num_args = 0,
         .append_stdout = false,
         .type = COMMAND_NULL,
-        .next_command = NULL,
+        .next_command = nullptr,
     };
     return command;
 }
 
 static void free_command(Command *command) {
-    if (command == NULL)
+    if (command == nullptr)
         return;
+
     free(command->stdin);
     free(command->stdout);
 
     for (size_t i = 0; i < command->num_args; i++) {
         free(command->args[i]);
-        command->args[i] = NULL;
+        command->args[i] = nullptr;
     }
 
     free(command);
 }
 
 static void free_pipeline_tree(Pipeline *pipeline) {
-    while (pipeline != NULL) {
+    while (pipeline != nullptr) {
         Pipeline *next_pipeline = pipeline->next_command_line;
 
         Command *command = pipeline->first_command;
-        while (command != NULL) {
+        while (command != nullptr) {
             Command *next_command = command->next_command;
             free_command(command);
             command = next_command;
@@ -67,43 +65,19 @@ static void free_pipeline_tree(Pipeline *pipeline) {
 }
 
 void free_input(Input *input) {
-    if (input == NULL)
+    if (input == nullptr)
         return;
 
     free_pipeline_tree(input->first_command_line);
-    input->first_command_line = NULL;
+    input->first_command_line = nullptr;
     input->num_command_lines = 0;
-}
-
-bool is_special_char(const char c) {
-    return c == '<' || c == '>' || c == '|' || c == '\'' || c == '"' || c == '&' || c == ';' || c == '\n' || c == '\0' || c == ' ';
-}
-
-bool is_separator(const Token token) {
-    return token.type == TOKEN_SEP;
-}
-
-bool is_background(const Token token) {
-    return token.type == TOKEN_BACKGROUND;
-}
-
-bool is_pipe(const Token token) {
-    return token.type == TOKEN_PIPE;
-}
-
-bool is_redirection(const Token token) {
-    return token.type == TOKEN_REDIRECT_IN || token.type == TOKEN_REDIRECT_OUT || token.type == TOKEN_REDIRECT_APPEND;
-}
-
-bool is_end(const Token token) {
-    return token.type == TOKEN_END;
 }
 
 bool is_builtin_command(const Token token) {
     const char *builtin_commands[] = {"cd", "exit", "pwd", "jobs",
-        "fg", "bg", NULL};
+        "fg", "bg", nullptr};
 
-    for (int i = 0; builtin_commands[i] != NULL; i++) {
+    for (int i = 0; builtin_commands[i] != nullptr; i++) {
         if (strcmp(token.data, builtin_commands[i]) == 0) {
             return true;
         }
@@ -114,30 +88,14 @@ bool is_builtin_command(const Token token) {
 bool is_implemented_command(const Token token) {
     const char *implemented_commands[] = {
         "pa2", "pa2_head", "pa2_tail", "pa2_cat",
-        "pa2_cp", "pa2_mv", "pa2_rm", "pa2_echo", NULL};
+        "pa2_cp", "pa2_mv", "pa2_rm", "pa2_echo", nullptr};
 
-    for (int i = 0; implemented_commands[i] != NULL; i++) {
+    for (int i = 0; implemented_commands[i] != nullptr; i++) {
         if (strcmp(token.data, implemented_commands[i]) == 0) {
             return true;
         }
     }
     return false;
-}
-
-bool is_command(Token token) {
-    return token.type == TOKEN_COMMAND;
-}
-
-bool is_argument(Token token) {
-    return token.type == TOKEN_ARGUMENT;
-}
-
-bool is_variable(Token token) {
-    return token.type == TOKEN_VARIABLE;
-}
-
-bool is_single_builtin_command(Pipeline *pipeline) {
-    return pipeline->num_commands == 1 && pipeline->first_command->type == COMMAND_BUILTIN;
 }
 
 const char *token_type_string(TokenType type) {
@@ -177,7 +135,7 @@ char *dereference_variable(const char *var_name, status_t last_status) {
     }
     else {
         char *value = getenv(var_name);
-        return strdup(value != NULL ? value : "");
+        return strdup(value != nullptr ? value : "");
     }
 }
 
@@ -185,10 +143,10 @@ char *to_argument(Token token, status_t last_status) {
     if (is_variable(token)) {
         return dereference_variable(token.data, last_status);
     }
-    else {
-        return strdup(token.data);
-    }
+
+    return strdup(token.data);
 }
+
 status_t lex(const char *cmd, Token *tokens) {
     int token_i = 0;
 
@@ -197,7 +155,7 @@ status_t lex(const char *cmd, Token *tokens) {
             continue;
 
         if (token_i >= MAX_TOKENS - 1) {
-            tokens[token_i] = (Token){.type = TOKEN_END, .data = NULL};
+            tokens[token_i] = (Token){.type = TOKEN_END, .data = nullptr};
             fprintf(stderr, "warning: Too many tokens\n");
             return 2;
         }
@@ -284,7 +242,7 @@ status_t lex(const char *cmd, Token *tokens) {
         }
     }
 
-    tokens[token_i] = (Token){.type = TOKEN_END, .data = NULL};
+    tokens[token_i] = (Token){.type = TOKEN_END, .data = nullptr};
 
     switch (tokens[token_i - 1].type) {
     case TOKEN_PIPE:
@@ -306,7 +264,7 @@ void free_tokens(Token tokens[]) {
     for (int i = 0; tokens[i].type != TOKEN_END; i++) {
         if (tokens[i].type == TOKEN_COMMAND || tokens[i].type == TOKEN_ARGUMENT || tokens[i].type == TOKEN_VARIABLE) {
             free(tokens[i].data);
-            tokens[i].data = NULL;
+            tokens[i].data = nullptr;
         }
     }
 }
@@ -316,14 +274,10 @@ Pipeline *default_pipeline() {
     *pipeline = (Pipeline){
         .is_in_background = false,
         .first_command = default_command(),
-        .next_command_line = NULL,
+        .next_command_line = nullptr,
         .num_commands = 0,
     };
     return pipeline;
-}
-
-bool pipeline_is_empty(Pipeline *pipeline) {
-    return pipeline == NULL || pipeline->num_commands == 0 || (pipeline->num_commands == 1 && pipeline->first_command->num_args >= 1 && pipeline->first_command->args[0][0] == '#');
 }
 
 bool is_last_token(Token *tokens, int i) {
@@ -350,16 +304,16 @@ status_t parse(Token *tokens, Input *input, status_t last_status) {
             switch (tokens[i].type) {
             case TOKEN_END:
                 if (current_command->num_args > 0) {
-                    current_command->args[current_command->num_args] = NULL;
+                    current_command->args[current_command->num_args] = nullptr;
                 }
                 stop = true;
                 // fall through
             case TOKEN_SEP:
                 if (!(current_pipeline->num_commands == 0 || (current_pipeline->num_commands == 1 && current_command->num_args == 0)) && !stop) {
                     current_pipeline->next_command_line = default_pipeline();
-                    current_command->args[current_command->num_args] = NULL;
+                    current_command->args[current_command->num_args] = nullptr;
                     current_pipeline = current_pipeline->next_command_line;
-                    current_pipeline->next_command_line = NULL;
+                    current_pipeline->next_command_line = nullptr;
                     input->num_command_lines++;
                     current_command = current_pipeline->first_command;
                 }
@@ -375,7 +329,7 @@ status_t parse(Token *tokens, Input *input, status_t last_status) {
                     status = 1;
                     goto cleanup;
                 }
-                current_command->args[current_command->num_args] = NULL;
+                current_command->args[current_command->num_args] = nullptr;
                 current_command->next_command = default_command();
                 current_command = current_command->next_command;
                 break;

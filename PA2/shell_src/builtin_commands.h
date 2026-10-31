@@ -10,8 +10,8 @@
  *
  */
 
-#ifndef PA2_BUILTIN_COMMANDS_H
-#define PA2_BUILTIN_COMMANDS_H
+#ifndef _PA2_BUILTIN_COMMANDS_H_
+#define _PA2_BUILTIN_COMMANDS_H_
 
 #include "pa2.h"
 

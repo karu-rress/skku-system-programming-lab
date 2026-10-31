@@ -12,14 +12,9 @@
 
 #include "builtin_commands.h"
 
-#include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
-#include <stdio.h>
-#include <stdlib.h>
 #include <sys/stat.h>
-#include <sys/wait.h>
-#include <unistd.h>
 
 #include "helper.h"
 
@@ -47,7 +42,7 @@ status_t run_bg(Command *command, Jobs *jobs) {
     }
 
     Job *job = get_job_to_move(command, get_highest_stopped_job_id(jobs));
-    if (job == NULL)
+    if (job == nullptr)
         return 2;
 
     printf("Send job %" PRId64 " (%s) to background\n", job->id, job->associated_command);
@@ -189,7 +184,7 @@ status_t run_fg(Command *command, Jobs *jobs) {
 
     Job *job = get_job_to_move(command, jobs->highest_job_id);
 
-    if (job == NULL) {
+    if (job == nullptr) {
         return 2;
     }
 
@@ -211,7 +206,7 @@ status_t run_jobs(Jobs *jobs) {
     puts("Job\tGroup\tState\tCommand");
     for (uint64_t i = jobs->highest_job_id; i > 0; i--) {
         Job *job = jobs->table[i];
-        if (job == NULL)
+        if (job == nullptr)
             continue;
 
         if (job->state != JOB_NULL)
@@ -360,7 +355,7 @@ static bool is_valid_logical_pwd(const char *pwd) {
 }
 
 static Job *get_job_to_move(Command *command, int64_t else_value) {
-    Job *job = NULL;
+    Job *job = nullptr;
 
     if (command->num_args > 1) {
         char *ptr;
@@ -369,31 +364,31 @@ static Job *get_job_to_move(Command *command, int64_t else_value) {
             int64_t pgid = strtoll(command->args[1], &ptr, 10);
             if (*ptr != '\0') {
                 fprintf(stderr, "%s: %s: invalid integer\n", command->args[0], command->args[1]);
-                return NULL;
+                return nullptr;
             }
-            job = find_job_by_pid(NULL, pgid);
+            job = find_job_by_pid(nullptr, pgid);
         }
         else {
             int64_t job_id = strtoll(command->args[1] + 1, &ptr, 10);
             if (*ptr != '\0') {
                 fprintf(stderr, "%s: %s: invalid integer\n", command->args[0], command->args[1]);
-                return NULL;
+                return nullptr;
             }
-            job = find_job_by_id(NULL, job_id);
+            job = find_job_by_id(nullptr, job_id);
         }
     }
     else {
-        job = find_job_by_id(NULL, else_value);
+        job = find_job_by_id(nullptr, else_value);
     }
 
-    if (job == NULL) {
+    if (job == nullptr) {
         if (command->num_args > 1) {
             fprintf(stderr, "%s: No suitable job: %s\n", command->args[0], command->args[1]);
         }
         else {
             fprintf(stderr, "%s: There are no suitable jobs\n", command->args[0]);
         }
-        return NULL;
+        return nullptr;
     }
     return job;
 }

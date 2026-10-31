@@ -11,17 +11,12 @@
 
 #include "jobs.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
 #include "helper.h"
 
-static Jobs *jobs_global = NULL;
+static Jobs *jobs_global = nullptr;
 
 void set_foreground_job(Job *job, Jobs *jobs) {
-    jobs->table[job->id] = NULL;
+    jobs->table[job->id] = nullptr;
     if (job->state != JOB_FOREGROUND && job->id != 0) {
         jobs->num_jobs--;
         update_highest_job_id(jobs);
@@ -36,7 +31,7 @@ void set_foreground_job(Job *job, Jobs *jobs) {
 void remove_foreground_job(Jobs *jobs, bool should_free) {
     if (should_free)
         free_job(jobs->table[0]);
-    jobs->table[0] = NULL;
+    jobs->table[0] = nullptr;
 }
 
 void add_job_to_table(Job *job, Jobs *jobs) {
@@ -46,11 +41,11 @@ void add_job_to_table(Job *job, Jobs *jobs) {
 }
 
 void remove_job_from_table(Job *job, Jobs *jobs) {
-    if (jobs == NULL) {
+    if (jobs == nullptr) {
         jobs = jobs_global;
     }
 
-    jobs->table[job->id] = NULL;
+    jobs->table[job->id] = nullptr;
     if (job->id > 0)
         jobs->num_jobs--;
 
@@ -74,7 +69,7 @@ void update_highest_job_id(Jobs *jobs) {
     for (; jobs->highest_job_id > 0; jobs->highest_job_id--) {
         Job *job = jobs->table[jobs->highest_job_id];
 
-        if (job == NULL)
+        if (job == nullptr)
             continue;
 
         if (job->state == JOB_BACKGROUND || job->state == JOB_STOPPED)
@@ -120,7 +115,7 @@ Process *wait_for_job_process(Job *job) {
 
     Process *process = get_process(job->first_process, info.si_pid);
 
-    if (process != NULL) {
+    if (process != nullptr) {
         process->is_running = false;
         process->info = info;
     }
@@ -129,32 +124,32 @@ Process *wait_for_job_process(Job *job) {
 }
 
 Job *find_job_by_pid(Jobs *jobs, pid_t pgid) {
-    if (jobs == NULL) {
+    if (jobs == nullptr) {
         jobs = jobs_global;
     }
 
     for (size_t i = 0; i < MAX_JOBS; i++) {
         Job *job = jobs->table[i];
-        if (job == NULL) {
+        if (job == nullptr) {
             continue;
         }
 
-        for (Process *process = job->first_process; process != NULL;
+        for (Process *process = job->first_process; process != nullptr;
             process = process->next_process) {
             if (process->pid == pgid) {
                 return job;
             }
         }
     }
-    return NULL;
+    return nullptr;
 }
 
 Job *find_job_by_id(Jobs *jobs, uint64_t id) {
-    if (jobs == NULL)
+    if (jobs == nullptr)
         jobs = jobs_global;
 
     if (id > MAX_JOBS)
-        return NULL;
+        return nullptr;
 
     return jobs->table[id];
 }
@@ -162,19 +157,19 @@ Job *find_job_by_id(Jobs *jobs, uint64_t id) {
 Process *wait_for_any_process(Job **job) {
     siginfo_t info;
     if (waitid(P_ALL, 0, &info, WEXITED | WSTOPPED | WCONTINUED | WNOHANG) == -1 || info.si_pid == 0) {
-        return NULL;
+        return nullptr;
     }
 
-    *job = find_job_by_pid(NULL, info.si_pid);
+    *job = find_job_by_pid(nullptr, info.si_pid);
 
-    if (*job == NULL) {
+    if (*job == nullptr) {
         fprintf(stderr, "pa2: No job found for PID %d\n", info.si_pid);
-        return NULL;
+        return nullptr;
     }
 
     Process *process = get_process((*job)->first_process, info.si_pid);
 
-    if (process != NULL) {
+    if (process != nullptr) {
         process->is_running = false;
         process->info = info;
         set_job_state(*job, process);
@@ -187,7 +182,7 @@ JobState set_job_state(Job *job, Process *process) {
         return JOB_DONE;
     }
 
-    if (process == NULL) {
+    if (process == nullptr) {
         return job->state;
     }
 
@@ -215,15 +210,15 @@ JobState wait_for_processes(Job *job) {
         if (pending_sigchld)
             handle_pending_sigchld();
 
-        if (*job_loc == NULL || has_completed(*job_loc) || has_stopped(*job_loc)) {
-            state = (*job_loc == NULL) ? JOB_DONE : (*job_loc)->state;
+        if (*job_loc == nullptr || has_completed(*job_loc) || has_stopped(*job_loc)) {
+            state = (*job_loc == nullptr) ? JOB_DONE : (*job_loc)->state;
             break;
         }
 
         sigsuspend(&suspend_mask);
     }
 
-    sigprocmask(SIG_SETMASK, &suspend_mask, NULL);
+    sigprocmask(SIG_SETMASK, &suspend_mask, nullptr);
     return state;
 }
 

@@ -14,12 +14,20 @@
 #define _PA2_H_
 
 // Header files
-#include <string.h>
+#include <errno.h>
+#include <signal.h>
+#include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <string.h>
+#include <unistd.h>
 
 // Type defines
 typedef int32_t status_t;
-#undef NULL
-#define NULL "USE nullptr INSTEAD OF NULL"
+
+// Constants
+#define MAX_JOBS 8192
 
 #endif

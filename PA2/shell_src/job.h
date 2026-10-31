@@ -9,11 +9,20 @@
  *
  */
 
-#ifndef PA2_JOB_H
-#define PA2_JOB_H
+#ifndef _PA2_JOB_H_
+#define _PA2_JOB_H_
 
+#include "pa2.h"
 #include "parser.h"
-#include <signal.h>
+
+/////////////////////////////////////////////
+//           Process
+/////////////////////////////////////////////
+
+typedef enum {
+    PROCESS_NOT_RUNNING,
+    PROCESS_RUNNING,
+} ProcessState;
 
 typedef struct Process {
     pid_t pid;
@@ -25,10 +34,28 @@ typedef struct Process {
     struct Process *next_process;
 } Process;
 
-Process *default_process();
-Process *get_process(Process *process, pid_t pid);
+/// @brief Creates a new process with default values.
+/// @return A pointer to the newly created process.
+/// @note The caller is responsible for freeing the memory.
+[[nodiscard]] Process *default_process();
+
+/// @brief Gets a process by its PID.
+/// @param process The list of processes to search.
+/// @param pid The PID of the process to find.
+/// @return A pointer to the process if found, NULL otherwise.
+[[nodiscard]] Process *get_process(Process *process, pid_t pid);
+
+/// @brief Prints information about a process.
+/// @param process (Nullable) The process to print.
 void print_process(Process *process);
+
+/// @brief Frees the memory allocated for a process.
+/// @param process The process to free.
 void free_process(Process *process);
+
+/////////////////////////////////////////////
+//           Job
+/////////////////////////////////////////////
 
 typedef enum {
     JOB_NULL,
@@ -37,8 +64,6 @@ typedef enum {
     JOB_STOPPED,
     JOB_DONE
 } JobState;
-
-const char *job_state_to_string(JobState state);
 
 typedef struct {
     JobState state;
@@ -50,27 +75,46 @@ typedef struct {
     char *associated_command;
 } Job;
 
+/// @brief Creates a new job with default values.
+/// @return A pointer to the newly created job.
+/// @note The caller is responsible for freeing the memory.
+[[nodiscard]] Job *default_job();
+
+/// @brief Converts a JobState enum value to string.
+/// @param state The JobState value to convert.
+/// @return A string representation of the JobState value.
+[[nodiscard]] const char *job_state_to_string(JobState state);
+
+/// @brief Prints information about a job.
+/// @param job (Nullable) The job to print.
 void print_job(Job *job);
-
-typedef enum {
-    PROCESS_NOT_RUNNING,
-    PROCESS_RUNNING,
-} ProcessState;
-
-Job *default_job();
 
 /// @brief Frees the memory allocated for the job and its processes.
 /// @param job The job to free. If NULL, does nothing.
 void free_job(Job *job);
 
-bool is_job_null(Job *job);
+/// @brief Check if a job is NULL or has a state of JOB_NULL.
+/// @param job The job to check.
+/// @return true if the job is NULL or has a state of JOB_NULL, false otherwise.
+[[nodiscard]] static inline bool is_job_null(Job *job) {
+    return job == nullptr || job->state == JOB_NULL;
+}
 
 /// @brief Checks if all processes in the job have completed.
-/// @param job The job to check.
+/// @param job (Nullable) The job to check.
 /// @return true if all processes in the job have completed, false otherwise.
-bool has_completed(Job *job);
+[[nodiscard]] bool has_completed(Job *job);
 
-bool has_stopped(Job *job);
-JobState wait_for_processes(Job *job);
+/// @brief Checks if a job has stopped.
+/// @param job The job to check.
+/// @return true if the job has stopped, false otherwise.
+[[nodiscard]] static inline bool has_stopped(Job *job) {
+    return job->state == JOB_STOPPED;
+}
+
+/// @brief Sets the state of all processes in a job.
+/// @param job The job whose processes' state to set.
+/// @param state The state to set.
 void set_job_process_state(Job *job, ProcessState state);
+
 #endif

@@ -9,8 +9,8 @@
  *
  */
 
-#ifndef PA2_HELPER_H
-#define PA2_HELPER_H
+#ifndef _PA2_HELPER_H_
+#define _PA2_HELPER_H_
 
 #include "pa2.h"
 
@@ -29,10 +29,32 @@
 /// @note The returned string must be freed by the caller.
 [[nodiscard]] char *get_home_dir();
 
+/// @brief Interprets a given pipeline of commands and executes them accordingly.
+/// @param pipeline The pipeline of commands to interpret.
+/// @param jobs The jobs table.
+/// @param cmd The command string.
+/// @param last_status The status of the last command.
+/// @return The status of the interpreted pipeline.
 status_t interpret(Pipeline *pipeline, Jobs *jobs, char *cmd, status_t last_status);
+
+/// @brief Evaluates a given command string and executes it.
+/// @param cmd The command string to evaluate.
+/// @param jobs The jobs table.
+/// @param last_status The status of the last command.
+/// @return The status of the evaluated command.
 status_t evaluate(char **cmd, Jobs *jobs, status_t last_status);
+
+/// @brief Checks if a given line is empty, including whitespace characters.
+/// @param line The line to check.
+/// @return true if the line is empty, false otherwise.
 bool line_is_empty(const char *line);
 
+/// @brief Runs a pipeline of commands
+/// @param pipeline The pipeline to run
+/// @param jobs The jobs table
+/// @param cmd The original command line string
+/// @param last_status The last status of the previous command
+/// @return 0 on success, or a non-zero error code on failure.
 status_t run_pipeline(Pipeline *pipeline, Jobs *jobs, char *cmd, status_t last_status);
 
 /// @brief Runs a single built-in command
