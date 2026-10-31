@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_tail.c
@@ -11,7 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_tail"
+
+const char *const BINARY_NAME = "pa2_tail";
 
 // We use circular queue here to save the last N lines of the file.
 // We can use lseek to seek from the EOF, but then we cannot handle pipes and stdin.
@@ -85,6 +86,10 @@ bool parse_args(int argc, char *argv[static 1], long *restrict lines, char **res
 /// @param lines lines to read
 /// @return `true` if reading was successful, `false` otherwise.
 [[gnu::nonnull]] bool read_fd(int fd, const char *filename, long lines);
+
+/////////////////////////////////////////////
+//          The main function
+/////////////////////////////////////////////
 
 int main(int argc, char *argv[]) {
     bool result = true;
@@ -234,7 +239,7 @@ bool parse_args(int argc, char *argv[static 1], long *restrict lines, char **res
 
     FILE *fp = (fd == STDIN_FILENO) ? stdin : fdopen(fd, "r");
     if (!fp) {
-        fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+        perror(BINARY_NAME);
         return false;
     }
 

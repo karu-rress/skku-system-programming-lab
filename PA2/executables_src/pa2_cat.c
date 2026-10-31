@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_cat.c
@@ -11,7 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_cat"
+
+const char *const BINARY_NAME = "pa2_cat";
 
 /// @brief Open a file and calls `read_fd` to read its contents.
 /// @param filename Name of the file to open and read.
@@ -63,7 +64,7 @@ int main(int argc, char *argv[]) {
 
     while ((b_read = read(fd, buf, sizeof buf)) > 0) {
         if (!write_all(STDOUT_FILENO, buf, (size_t)b_read)) {
-            fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+            perror(BINARY_NAME);
             return false;
         }
     }

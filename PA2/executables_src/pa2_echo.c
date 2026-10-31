@@ -1,21 +1,70 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_echo.c
  *
  * Basic implementation of the `echo` command
  * for the PA2 project.
- * NOTE: This is a sample implementation.
- * This file is not graded and should not be modified.
  *
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_echo"
 
-char to_escape_char(char c) {
+const char *const BINARY_NAME = "pa2_echo";
+
+/// @brief Converts a character to its corresponding escape character
+/// @param c The character to convert
+/// @return Other than n, t, and \, returns the character itself. Otherwise, returns the corresponding escape character.
+[[nodiscard]] char to_escape_char(char c);
+
+/// @brief Writes the contents of the buffer to STDOUT if the buffer is full
+/// @param buffer The buffer to write
+/// @param buffer_i The current index in the buffer
+[[gnu::nonnull]] void write_when_needed(char *buffer, size_t *buffer_i);
+
+/// @brief Handles command-line options for the `echo` command
+/// @param argc The number of command-line arguments
+/// @param argv The array of command-line arguments
+/// @param print_newline Set to true if the -n option is not provided, false otherwise
+/// @param enable_escape Set to true if the -e option is provided, false otherwise
+/// @return The index of the first non-option argument
+[[gnu::nonnull]] int parse_args(int argc, char *argv[static 1], bool *print_newline, bool *enable_escape);
+
+int main(int argc, char *argv[]) {
+    bool print_newline = true;
+    bool enable_escape = false;
+    int i = parse_args(argc, argv, &print_newline, &enable_escape);
+
+    char buffer[BUFFER_SIZE];
+    size_t buffer_i = 0;
+
+    for (; i < argc; i++) {
+        for (size_t j = 0; argv[i][j] != '\0'; j++) {
+            write_when_needed(buffer, &buffer_i);
+            if (enable_escape && argv[i][j] == '\\' && argv[i][j + 1] != '\0')
+                buffer[buffer_i++] = to_escape_char(argv[i][++j]);
+
+            else
+                buffer[buffer_i++] = argv[i][j];
+        }
+        if (i < argc - 1) {
+            write_when_needed(buffer, &buffer_i);
+            buffer[buffer_i++] = ' ';
+        }
+    }
+
+    if (buffer_i > 0)
+        write(STDOUT_FILENO, buffer, buffer_i);
+
+    if (print_newline)
+        write(STDOUT_FILENO, "\n", 1);
+
+    return 0;
+}
+
+[[nodiscard]] char to_escape_char(char c) {
     switch (c) {
     case 'n':
         return '\n';
@@ -28,27 +77,27 @@ char to_escape_char(char c) {
     }
 }
 
-void write_when_needed(char *buffer, size_t *buffer_i) {
+[[gnu::nonnull]] void write_when_needed(char *buffer, size_t *buffer_i) {
     if (*buffer_i >= BUFFER_SIZE - 1) {
         write(STDOUT_FILENO, buffer, *buffer_i);
         *buffer_i = 0;
     }
 }
 
-int handle_options(int argc, char *argv[], bool *output_trailing_newline, bool *enable_backslash_escaping) {
+[[gnu::nonnull]] int parse_args(int argc, char *argv[static 1], bool *print_newline, bool *enable_escape) {
     opterr = 0; // prevent printing opt errors.
 
     int opt;
     while ((opt = getopt(argc, argv, "+neEh")) != -1) {
         switch (opt) {
         case 'n':
-            *output_trailing_newline = false;
+            *print_newline = false;
             break;
         case 'e':
-            *enable_backslash_escaping = true;
+            *enable_escape = true;
             break;
         case 'E':
-            *enable_backslash_escaping = false;
+            *enable_escape = false;
             break;
         case 'h':
             printf("Usage: %s [OPTION]... [STRING]...\n", argv[0]);
@@ -63,33 +112,4 @@ int handle_options(int argc, char *argv[], bool *output_trailing_newline, bool *
         }
     }
     return optind; // optind is the index of the first non-option argument
-}
-
-int main(int argc, char *argv[]) {
-    bool output_trailing_newline = true;
-    bool enable_backslash_escaping = false;
-    int i = handle_options(argc, argv, &output_trailing_newline, &enable_backslash_escaping);
-
-    char buffer[BUFFER_SIZE];
-    size_t buffer_i = 0;
-
-    for (; i < argc; i++) {
-        for (size_t j = 0; argv[i][j] != '\0'; j++) {
-            write_when_needed(buffer, &buffer_i);
-            buffer[buffer_i++] = (enable_backslash_escaping && argv[i][j] == '\\' && argv[i][j + 1] != '\0') ? to_escape_char(argv[i][++j]) : argv[i][j];
-        }
-
-        if (i < argc - 1) {
-            write_when_needed(buffer, &buffer_i);
-            buffer[buffer_i++] = ' ';
-        }
-    }
-
-    if (buffer_i > 0)
-        write(STDOUT_FILENO, buffer, buffer_i);
-
-    if (output_trailing_newline)
-        write(STDOUT_FILENO, "\n", 1);
-
-    return 0;
 }

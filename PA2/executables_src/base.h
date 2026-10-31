@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * base.h
@@ -9,6 +9,7 @@
  * for PA2 executables.
  *
  */
+
 #ifndef _PA2_BASE_H_
 #define _PA2_BASE_H_
 
@@ -24,10 +25,6 @@
 
 // Constants
 enum { BUFFER_SIZE = 8192 };
-
-// Prevent using NULL
-#undef NULL
-#define NULL "USE nullptr INSTEAD OF NULL"
 
 #define STR_STDIN "standard input"
 
@@ -52,13 +49,17 @@ enum { BUFFER_SIZE = 8192 };
 // if ret is true, then EXIT_SUCCESS, else EXIT_FAILURE
 #define by_ret(ret) ((ret) ? EXIT_SUCCESS : EXIT_FAILURE)
 
+/// @brief Write the entire string to the given file descriptor.
+/// @param fd File descriptor to write to.
+/// @param str String to write.
+/// @param len Length of the string to write.
+/// @return true if the entire string was written, false otherwise.
 static inline bool write_all(int fd, const char *str, size_t len) {
     size_t total_written = 0;
     while (total_written < len) {
         ssize_t written = write(fd, str + total_written, len - total_written);
-        if (written < 0) {
+        if (written < 0)
             return false;
-        }
         total_written += (size_t)written;
     }
     return true;

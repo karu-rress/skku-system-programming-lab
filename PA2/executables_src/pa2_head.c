@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_head.c
@@ -11,7 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_head"
+
+const char *const BINARY_NAME = "pa2_head";
 
 /// @brief Parse the command-line arguments
 /// @param argc arguments count
@@ -123,7 +124,7 @@ bool parse_args(int argc, char *argv[static 1], long *restrict lines, char **res
                 if (cnt >= lines) {
                     ssize_t to_write = i + 1; // Include the newline character
                     if (!write_all(STDOUT_FILENO, buf, (size_t)to_write)) {
-                        fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+                        perror(BINARY_NAME);
                         return false;
                     }
                     return true;
@@ -132,7 +133,7 @@ bool parse_args(int argc, char *argv[static 1], long *restrict lines, char **res
         }
 
         if (!write_all(STDOUT_FILENO, buf, (size_t)b_read)) {
-            fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+            perror(BINARY_NAME);
             return false;
         }
     }

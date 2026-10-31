@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_mv.c
@@ -11,20 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_mv"
 
-/**
-# Synopsis
-`pa2_mv SOURCE DEST`
-`pa2_mv SOURCE… DIRECTORY`
-
-# Description
-- Rename SOURCE to DEST.
-- If DEST exists and it is a file, overwrite DEST completely.
-- When handling errors, print just the basename ( ‘foo.txt’ instead of ‘/…/…/foo.txt’ or ‘bar/foo.txt’)
-- TARGET: DEST or DIRECTORY/basename(SOURCE)
-
-**/
+const char *const BINARY_NAME = "pa2_mv";
 
 /// @brief Parse command-line arguments for the `mv` command.
 /// @param argc argument count
@@ -40,7 +28,7 @@ bool parse_args(int argc, char *argv[static 1], char ***sources, int *count, cha
 /// @param src source file path
 /// @param dst destination file path
 /// @return `true` if the move was successful, `false` otherwise.
-bool move_file(const char *src, const char *dst);
+[[gnu::nonnull]] bool move_file(const char *src, const char *dst);
 
 int main(int argc, char *argv[]) {
     char **sources = nullptr;
@@ -107,7 +95,7 @@ bool parse_args(int argc, char *argv[static 1], char ***sources, int *count, cha
     return true;
 }
 
-bool move_file(const char *src, const char *dst) {
+[[gnu::nonnull]] bool move_file(const char *src, const char *dst) {
     struct stat src_stat;
     struct stat dst_stat;
 
@@ -174,7 +162,7 @@ bool move_file(const char *src, const char *dst) {
             BINARY_NAME, pa2_basename(src), dst);
     }
     else {
-        fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+        perror(BINARY_NAME);
     }
     return false;
 }

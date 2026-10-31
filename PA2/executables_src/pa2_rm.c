@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_rm.c
@@ -11,7 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_rm"
+
+const char *const BINARY_NAME = "pa2_rm";
 
 int main(int argc, char *argv[]) {
     if (argc < 2) { // Error case 1: No files provided

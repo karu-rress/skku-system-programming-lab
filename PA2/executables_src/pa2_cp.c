@@ -1,6 +1,6 @@
 /**
  *
- * 2026-Fall Semester
+ * Fall 2026
  * SWE2024 System Programming Lab
  *
  * pa2_cp.c
@@ -11,7 +11,8 @@
  */
 
 #include "base.h"
-#define BINARY_NAME "pa2_cp"
+
+const char *const BINARY_NAME = "pa2_cp";
 
 /// @brief Parse command-line arguments for the `cp` command.
 /// @param argc argument count
@@ -42,14 +43,11 @@ int main(int argc, char *argv[]) {
     static char dest_path[BUFFER_SIZE];
     if (count == 1) { // Only one source file
         if (dest_is_dir) {
-            snprintf(dest_path,
-                sizeof dest_path,
+            snprintf(dest_path, sizeof dest_path,
                 (dest[strlen(dest) - 1] == '/') ? "%s%s" : "%s/%s",
                 dest, pa2_basename(sources[0]));
-
             return by_ret(copy_file(sources[0], dest_path));
         }
-
         return by_ret(copy_file(sources[0], dest));
     }
 
@@ -65,7 +63,6 @@ int main(int argc, char *argv[]) {
             result = false;
         }
     }
-
     return by_ret(result);
 }
 
@@ -146,14 +143,14 @@ bool copy_file(const char *src, const char *dst) {
     while ((bytes_read = read(src_fd, buf, sizeof buf)) > 0) {
         if (!write_all(dst_fd, buf, (size_t)bytes_read)) {
             // Error occurred during write
-            fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+            perror(BINARY_NAME);
             success = false;
             break;
         }
     }
 
     if (bytes_read < 0) { // Error occurred during read
-        fprintf(stderr, "%s: %s\n", BINARY_NAME, strerror(errno));
+        perror(BINARY_NAME);
         success = false;
     }
 
