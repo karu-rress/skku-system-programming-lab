@@ -10,6 +10,7 @@
 !*.c
 !*.h
 !Makefile
+!*.mk
 
 # Shell scripts
 !*.sh

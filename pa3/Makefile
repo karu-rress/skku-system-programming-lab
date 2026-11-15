@@ -1,5 +1,8 @@
-CC=gcc
-CFLAGS=-Wall -Wextra -Wpedantic -Werror -ggdb -std=gnu2x -D_GNU_SOURCE -Iinclude
+# Makefile for PA3
+
+# Compilation flags (Using GNU standard for PA3)
+CC = gcc
+CFLAGS = -Wall -Wextra -Wpedantic -Werror -ggdb -std=gnu2x -D_GNU_SOURCE -Iinclude
 
 all: pa3_server pa3_client
 
