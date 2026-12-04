@@ -270,8 +270,10 @@ void receive_response(int32_t sockfd, Response *response) {
 }
 
 void terminate(int32_t sockfd, const char *active_user) {
-    if (active_user == nullptr)
+    if (active_user == nullptr) {
+        printf("Connection terminated.\n");
         return;
+    }
 
     Request request;
     default_request(&request);
@@ -288,4 +290,6 @@ void terminate(int32_t sockfd, const char *active_user) {
     free_response(&response);
 
     free((void *)user);
+
+    printf("Connection terminated.\n");
 }

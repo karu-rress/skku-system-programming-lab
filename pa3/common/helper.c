@@ -46,6 +46,7 @@ void free_request(Request *request) {
 
 void free_response(Response *response) {
     free(response->data);
+    response->data = nullptr;
 }
 
 ssize_t safe_write(int32_t fd, const void *buf, size_t count) {

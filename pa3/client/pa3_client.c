@@ -150,7 +150,7 @@ int main(int argc, char *argv[]) {
             add_history(input);
 
             bool loop_continue = evaluate(input, sockfd, &active_user);
-            input = nullptr;
+            input = nullptr; // input is freed in evaluate()
 
             if (!loop_continue)
                 break;

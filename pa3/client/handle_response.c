@@ -90,11 +90,13 @@ int32_t handle_response(Action action, const Request *restrict request,
         result = handle_query_response(request, response);
         break;
     default:
-        fprintf(stderr, "Invalid action received!\n");
+        if (action == 0)
+            fprintf(stderr, "Invalid action received: 0\n");
+        else
+            fprintf(stderr, "Invalid action received!\n");
         return -1;
     }
 
-    free(response->data);
     return result;
 }
 
@@ -143,7 +145,6 @@ static BookErrorCode handle_book_response(const Request *restrict request,
         break;
 
     case BOOK_ERROR_USER_NOT_LOGGED_IN:
-        /// TODO: if USER is not known, username is not printed
         fprintf(stderr, "User %s is not logged in!\n", request->username);
         break;
 
@@ -192,7 +193,6 @@ static ConfirmBookingErrorCode handle_confirm_booking_response(
         break;
 
     case CONFIRM_BOOKING_ERROR_USER_NOT_LOGGED_IN:
-        /// TODO: if USER is not known, username is not printed
         fprintf(stderr, "User %s is not logged in!\n", request->username);
         break;
 
@@ -220,7 +220,6 @@ static CancelBookingErrorCode handle_cancel_booking_response(
         break;
 
     case CANCEL_BOOKING_ERROR_USER_NOT_LOGGED_IN:
-        /// TODO: if USER is not known, username is not printed
         fprintf(stderr, "User %s is not logged in!\n", request->username);
         break;
     case CANCEL_BOOKING_ERROR_SEAT_NOT_BOOKED_BY_USER:
@@ -259,7 +258,6 @@ static LogoutErrorCode handle_logout_response(const Request *restrict request,
         break;
 
     case LOGOUT_ERROR_USER_NOT_LOGGED_IN:
-        /// TODO: if USER is not known, username is not printed
         fprintf(stderr, "User %s is not logged in!\n", request->username);
         break;
 
