@@ -128,7 +128,6 @@ status_t run_exit(Command *command, Jobs *jobs, status_t last_status) {
     }
 
     if (jobs != nullptr) {
-        /// TODO: i = 1 is right?
         for (size_t i = 1; i <= jobs->highest_job_id; i++) {
             Job *j = jobs->table[i];
             if (j == nullptr) {

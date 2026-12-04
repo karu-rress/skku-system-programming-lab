@@ -61,9 +61,8 @@ int main(int argc, char *argv[]) {
             if (!line_is_empty(line))
                 last_status = evaluate(&line, &jobs, last_status);
         }
-        // TODO: free?
-        // free(line);
-        // fclose(file);
+        free(line);
+        fclose(file);
     }
     else {
         while (true) {

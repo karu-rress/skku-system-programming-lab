@@ -28,7 +28,6 @@ int parse(Token *tokens, Pipeline *pipeline) {
         .append_stdout = false,
     };
 
-    // TODO: set up pipeline
     // remember that you only need at most 2 commands for this exercise,
     // so commands[1] should be the last one and num_commands should be at most 2
     // 토큰을 순회하면서 pipeline의 command 채우기

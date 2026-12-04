@@ -67,7 +67,6 @@ void *thread_modulo_reduction(void *arg) {
     return NULL;
 }
 
-// TODO: Implement matrix-vector multiplication
 void *thread_matrix_vector_mult(void *arg) {
     thread_mvm_data *data = (thread_mvm_data *)arg;
     uint64_t sum = 0;
