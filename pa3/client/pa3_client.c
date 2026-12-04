@@ -155,12 +155,12 @@ int main(int argc, char *argv[]) {
             if (!loop_continue)
                 break;
         }
+        clear_history();
     }
 
     terminate(sockfd, active_user);
     active_user = nullptr;
     close(sockfd);
-    // clear_history();
 
     return 0;
 }
