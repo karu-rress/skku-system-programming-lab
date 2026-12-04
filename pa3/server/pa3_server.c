@@ -175,7 +175,6 @@ void *thread_func(void *arg) {
                         request_received = false;
                     }
                     else if (safe_read(connfd, request.username, request.username_length) != (ssize_t)request.username_length) {
-                        /// TODO: free(request.username) here?
                         request_received = false;
                     }
                     else {
@@ -190,7 +189,6 @@ void *thread_func(void *arg) {
                         request_received = false;
                     }
                     else if (safe_read(connfd, request.data, request.data_size) != (ssize_t)request.data_size) {
-                        /// TODO: free(request.data) here?
                         request_received = false;
                     }
                     else {

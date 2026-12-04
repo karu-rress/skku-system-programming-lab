@@ -189,7 +189,6 @@ bool evaluate(char *input, int32_t sockfd, const char **active_user) {
     return true;
 }
 
-// Sends the request to the server through sockfd.
 void send_request(int32_t sockfd, Request *request) {
     if (request == nullptr) {
         fprintf(stderr, "Request is null\n");
@@ -227,7 +226,6 @@ error:
     exit(EXIT_FAILURE);
 }
 
-// Receives the response from the server through sockfd.
 void receive_response(int32_t sockfd, Response *response) {
     if (response == nullptr) {
         fprintf(stderr, "Response is NULL.\n");

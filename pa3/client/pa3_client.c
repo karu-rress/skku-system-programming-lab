@@ -34,7 +34,10 @@
 const char *active_user = nullptr;
 bool sigint_received = false;
 
-// Sets up a socket on the given hostname and port and returns the sockfd.
+/// @brief Sets up a socket on the given hostname and port
+/// @param hostname The hostname to connect to
+/// @param port The port to connect to
+/// @return The socket file descriptor, or -1 on error
 static int32_t get_socket(char *hostname, uint64_t port) {
     if (hostname == nullptr || hostname[0] == '\0') {
         fprintf(stderr, "Invalid hostname\n");
@@ -103,30 +106,53 @@ int main(int argc, char *argv[]) {
             exit(1);
         }
 
-        size_t len;
-        while (true) {
-            char *line = nullptr;
-            if (getline(&line, &len, file) == -1)
+        char *line = nullptr;
+        size_t capacity = 0;
+        ssize_t nread;
+
+        while ((nread = getline(&line, &capacity, file)) != -1) {
+            if (nread > 0 && line[nread - 1] == '\n') {
+                line[--nread] = '\0'; // Remove the newline character
+            }
+            if (nread > 0 && line[nread - 1] == '\r') {
+                line[--nread] = '\0'; // Remove the carriage return character
+            }
+
+            if (line_is_empty(line))
+                continue;
+
+            char *input = strdup(line);
+            if (input == nullptr) {
+                perror("strdup");
                 break;
+            }
 
-            line[strlen(line) - 1] = '\0';
+            bool loop_continue = evaluate(input, sockfd, &active_user);
 
-            if (!line_is_empty(line))
-                if (!evaluate(line, sockfd, &active_user)) {
-                    break;
-                }
+            if (!loop_continue)
+                break;
         }
+        free(line);
         fclose(file);
     }
     else {
         while (true) {
-            char *input = nullptr;
+            char *input = readline("");
 
-            if (((input = readline("")) == nullptr) || sigint_received)
+            if (input == nullptr)
                 break;
 
+            if (sigint_received) {
+                free(input);
+                break;
+            }
+
             add_history(input);
-            if (!evaluate(input, sockfd, &active_user))
+
+            bool loop_continue = evaluate(input, sockfd, &active_user);
+            input = nullptr;
+
+            if (!loop_continue)
                 break;
         }
     }
@@ -134,6 +160,7 @@ int main(int argc, char *argv[]) {
     terminate(sockfd, active_user);
     active_user = nullptr;
     close(sockfd);
+    // clear_history();
 
     return 0;
 }

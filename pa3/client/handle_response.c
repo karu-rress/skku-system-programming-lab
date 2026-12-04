@@ -16,55 +16,86 @@
 #include <stdlib.h>
 #include <string.h>
 
+/// @brief Handles login response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @param active_user A pointer to the active user
+/// @return The error code of the login operation
 static LoginErrorCode handle_login_response(
     const Request *restrict request,
     const Response *restrict response,
     const char **restrict active_user);
 
+/// @brief Handles book response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @return The error code of the book operation
 static BookErrorCode handle_book_response(
     const Request *restrict request,
     const Response *restrict response);
 
+/// @brief Handle confirm booking response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @return The error code of the confirm booking operation
 static ConfirmBookingErrorCode handle_confirm_booking_response(
     const Request *restrict request,
     const Response *restrict response);
 
+/// @brief Handle cancel booking response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @return The error code of the cancel booking operation
 static CancelBookingErrorCode handle_cancel_booking_response(
     const Request *restrict request,
     const Response *restrict response);
 
+/// @brief Handle logout response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @param active_user A pointer to the active user
+/// @return The error code of the logout operation
 static LogoutErrorCode handle_logout_response(const Request *restrict request,
     const Response *restrict response,
     const char **restrict active_user);
 
+/// @brief Handle query response from the server
+/// @param request The request that was sent
+/// @param response The response from the server
+/// @return The error code of the query operation
 static QueryErrorCode handle_query_response(
     const Request *restrict request,
     const Response *restrict response);
 
 int32_t handle_response(Action action, const Request *restrict request,
     const Response *restrict response, const char **restrict active_user) {
+    int32_t result = 0;
     switch (action) {
     case ACTION_LOGIN:
-        return handle_login_response(request, response, active_user);
+        result = handle_login_response(request, response, active_user);
+        break;
     case ACTION_BOOK:
-        return handle_book_response(request, response);
+        result = handle_book_response(request, response);
+        break;
     case ACTION_CONFIRM_BOOKING:
-        return handle_confirm_booking_response(request, response);
+        result = handle_confirm_booking_response(request, response);
+        break;
     case ACTION_CANCEL_BOOKING:
-        return handle_cancel_booking_response(request, response);
+        result = handle_cancel_booking_response(request, response);
+        break;
     case ACTION_LOGOUT:
-        return handle_logout_response(request, response, active_user);
+        result = handle_logout_response(request, response, active_user);
+        break;
     case ACTION_QUERY:
-        return handle_query_response(request, response);
+        result = handle_query_response(request, response);
+        break;
     default:
         fprintf(stderr, "Invalid action received!\n");
         return -1;
     }
 
-    // Why the free here, though unreachable...
-    if (response->data != nullptr) {
-        free(response->data);
-    }
+    free(response->data);
+    return result;
 }
 
 ////////////////// Function implementations

@@ -72,7 +72,6 @@ int32_t handle_request(const Request *request,
     case ACTION_QUERY:
         return handle_query_request(request, response, seats);
     case ACTION_TERMINATION:
-        /// TODO: (check if this is right)
         [[fallthrough]];
     default:
         printf("Invalid action received: %d\n", request->action);

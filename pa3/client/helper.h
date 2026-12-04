@@ -23,8 +23,19 @@ void free_input(char **input);
 bool line_is_empty(const char *line);
 bool evaluate(char *input, int32_t sockfd, const char **active_user);
 
+/// @brief Send a request to the server through sockfd
+/// @param sockfd The socket file descriptor to send the request through
+/// @param request The request to send
 void send_request(int32_t sockfd, Request *request);
+
+/// @brief Receives a response from the server through sockfd
+/// @param sockfd The socket file descriptor to receive the response from
+/// @param response The response to receive
 void receive_response(int32_t sockfd, Response *response);
+
+/// @brief Terminates the connection to the server
+/// @param sockfd The socket file descriptor to terminate the connection
+/// @param active_user The active user to log out
 void terminate(int32_t sockfd, const char *active_user);
 
 #endif
