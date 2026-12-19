@@ -118,7 +118,7 @@ int64_t do_exec(Command *command, bool is_in_background) {
                 return 2;
             }
 
-            char *ptr;
+            char *ptr = NULL;
             int64_t exit_code = strtoll(command->args[1], NULL, 10);
             if (*ptr != '\0') {
                 fprintf(stderr, "exit: %s: invalid integer\n", command->args[1]);
@@ -165,6 +165,7 @@ int64_t do_exec(Command *command, bool is_in_background) {
 
         break;
     }
+    return 0;
 }
 
 int64_t evaluate(const char *cmd) {
