@@ -1,0 +1,5 @@
+[Service]
+Type=forking
+ExecStart=%h/week14/2024315774-w14
+PIDFile=%t/2024315774_echo.pid
+RemainAfterExit=yes
