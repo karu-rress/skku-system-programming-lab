@@ -20,7 +20,7 @@ The reference textbook for the course is **Computer Systems: A Programmer's Pers
 |---|---|---|
 | [PA1](./pa1/) | File I/O | Basic search operations on a text file |
 | [PA2](./pa2/) | Shell | Create a shell with signal, redirection and pipe support |
-| [PA3](./pa3/) | - | - |
+| [PA3](./pa3/) | Concurrent Programming | Design and implement a reservation server that supports many clients |
 | [Week 1](./week01/) | Coding in Linux | Compile and run C program in Linux |
 | [Week 2](./week02/) | GCC / GDB | Debugging with GDB |
 | [Week 3](./week03/) | Shell Script & Makefile & Git | Write shell scripts and makefiles for automating tasks |
@@ -43,6 +43,7 @@ Each assignment directory contains its own source code and README with project-s
 - make
 - valgrind
 - vim
+- libargon2-dev
 - libbsd
 - libedit
 
