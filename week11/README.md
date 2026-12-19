@@ -1,7 +1,7 @@
 # Week 11: Pthreads
 
 **Matrix-vector multiplication using multi-threading**
-- Product of $M * N$ matrix and $N * 1$ vector is $M * 1$ vector.
+- Product of $M \times N$ matrix and $N \times 1$ vector is $M \times 1$ vector.
 - Row size ($M$) and column size ($N$) of matrix are given as command-line arguments.
 - Elements of matrix and vector are randomly generated (data type is `uint64_t`).
   - Reduce range to 0~9 with modular reduction (%) by using multiple threads.
