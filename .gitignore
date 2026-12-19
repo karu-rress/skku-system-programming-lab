@@ -19,6 +19,11 @@
 !README.md
 !.gitignore
 !summary.txt
+!gdb.txt
+!stdout.txt
 
 # Daemon
 !*.service
+
+# Other files
+!Week 1.png
