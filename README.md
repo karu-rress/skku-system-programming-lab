@@ -12,7 +12,7 @@ The reference textbook for the course is **Computer Systems: A Programmer's Pers
 | **Institution** | Sungkyunkwan University |
 | **Department** | Dept. of Computer Science and Engineering |
 | **Semester** | Fall 2026 |
-| **Grade** | - |
+| **Grade** | A+ |
 
 ## Assignments
 
